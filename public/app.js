@@ -750,10 +750,11 @@ async function diagnoseCropIssue() {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                image: imageData,
-                crop: crop,
-                description: issue
-            })
+    image: imageData,
+    crop: crop,
+    description: issue,
+    language: document.getElementById('languageSelect').value
+})
         });
 
         const data = await response.json();

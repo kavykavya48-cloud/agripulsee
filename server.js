@@ -164,7 +164,7 @@ app.post('/api/chat', async (req, res) => {
 });
 
 app.post('/api/analyze-crop-image', async (req, res) => {
-  const { image, crop, description } = req.body;
+  const { image, crop, description, language = 'en' } = req.body;
 
   if (!image || !crop) {
     return res.status(400).json({ error: "Image and crop type are required" });
@@ -177,7 +177,23 @@ app.post('/api/analyze-crop-image', async (req, res) => {
   try {
     console.log('Processing crop image analysis for:', crop);
     
-    const analysisPrompt = `As an expert agricultural pathologist and plant disease specialist, analyze this crop image:
+    const languageNames = {
+  en: 'English',
+  hi: 'Hindi',
+  kn: 'Kannada',
+  te: 'Telugu',
+  ta: 'Tamil'
+};
+
+const selectedLanguage = languageNames[language] || 'English';
+
+const analysisPrompt = `As an expert agricultural pathologist and plant disease specialist, analyze this crop image.
+
+IMPORTANT LANGUAGE INSTRUCTION:
+Write the entire diagnosis and explanation in ${selectedLanguage}.
+Use natural, easy-to-understand language suitable for Indian farmers.
+Keep technical terms understandable.
+Do not switch to English unless a technical term has no suitable translation.
 
     Crop Type: ${crop}
     ${description ? `Additional Details: ${description}` : ''}
