@@ -1443,3 +1443,43 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
+// Crop Diagnosis Text-to-Speech
+function speakDiagnosis() {
+    const diagnosisContent = document.getElementById('diagnosisContent');
+    const languageSelect = document.getElementById('languageSelect');
+
+    if (!diagnosisContent || !diagnosisContent.textContent.trim()) {
+        alert('No diagnosis available to read.');
+        return;
+    }
+
+    if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const text = diagnosisContent.textContent;
+    const selectedLanguage = languageSelect.value;
+
+    const languageCodes = {
+        en: 'en-IN',
+        hi: 'hi-IN',
+        kn: 'kn-IN',
+        te: 'te-IN',
+        ta: 'ta-IN'
+    };
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = languageCodes[selectedLanguage] || 'en-IN';
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function stopDiagnosisSpeech() {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+}

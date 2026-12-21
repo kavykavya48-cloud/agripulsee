@@ -288,15 +288,26 @@
                 </div>
 
                 <div id="diagnosisResults" style="display: none;">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title">Diagnosis & Treatment</h3>
-                        </div>
-                        <div id="diagnosisContent"></div>
-                    </div>
-                </div>
-            </div>
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Diagnosis & Treatment</h3>
         </div>
+
+        <div id="diagnosisContent"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+            <button class="btn-primary" onclick="speakDiagnosis()">
+                <i class="fas fa-volume-up"></i>
+                Listen to Result
+            </button>
+
+            <button class="btn-secondary" onclick="stopDiagnosisSpeech()">
+                <i class="fas fa-stop"></i>
+                Stop Audio
+            </button>
+        </div>
+    </div>
+</div>
 
         <!-- Soil Suitability Page -->
         <div id="soil-suitability" class="page">
